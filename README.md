@@ -42,7 +42,7 @@ You can also update by hand: download the zip again and unzip it over the same f
 
 - **Compact layout**: video, waveform and questions in one window, with a segment list (play, jump, delete, *Play all*).
 - **Task tiles** at the bottom: status, segments done, length and download state of the tasks around you; *Prev / Next*.
-- **Instant tasks**: opened videos are kept on your computer (up to 6), and the next tasks download in the background.
+- **Instant tasks**: opened videos are kept on your computer (up to 6, or 12 with *Keep more files*), and the next tasks download in the background.
 - **Sound tools**: smooth playback, *Speed mode* (wave plays without waiting for the picture), speed slider, loop.
 - **Waveform**: overview strip, gentle Ctrl + wheel zoom, drag the ruler to scrub, click a segment to replay it, segment length while dragging, *Add all* highlights as segments.
 - **Safer submit**: a second Submit on the same task updates your annotation instead of creating a duplicate.

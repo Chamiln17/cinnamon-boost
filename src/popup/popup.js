@@ -10,6 +10,7 @@ const sections = [
   ['Sound & loading', [
     ['sound', 'Sound fixes & controls', 'Smooth playback, Speed mode, Speed and Loop.'],
     ['cache', 'Keep files on this computer', 'Opened tasks load instantly next time (up to 6 files).'],
+    ['moreVideos', 'Keep more files', 'Keep up to 12 files (about 1 GB), also those that another tool on the page downloads.'],
     ['preload', 'Download tasks ahead', 'Fetch the next tasks in the background.'],
   ]],
   ['Layout', [
@@ -94,8 +95,9 @@ function renderPreload(blocked, describedBy) {
 }
 
 function renderRow([key, label, desc]) {
-  const blocked = (key === 'preload' && !settings.cache) || (key === 'pager' && !settings.compact);
-  const reason = key === 'preload' ? 'Needs “Keep files on this computer”.' : 'Needs “Compact workspace”.';
+  const needsCache = key === 'preload' || key === 'moreVideos';
+  const blocked = (needsCache && !settings.cache) || (key === 'pager' && !settings.compact);
+  const reason = needsCache ? 'Needs “Keep files on this computer”.' : 'Needs “Compact workspace”.';
   const row = document.createElement('div');
   row.className = 'row' + (blocked ? ' blocked' : '');
   const description = `d-${key}`;
