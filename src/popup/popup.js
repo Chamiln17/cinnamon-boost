@@ -23,10 +23,12 @@ const sections = [
   ]],
   ['Keyboard', [
     ['segmentKeys', 'Segment keys', 'Enter saves transcription text. Ctrl alone focuses the text box. Hold Alt to seek while typing.'],
+    ['typingTab', 'Tab while typing', 'In the transcription or code-switching box, Tab saves the text, opens the next segment and plays it. Shift+Tab goes back.'],
     ['taskKeys', 'Task keys', 'Submit or update the annotation, or move between tasks.'],
     ['nextAfterSubmit', 'Open the next task after Submit', 'Also applies when you click Submit or Update in Label Studio.'],
   ]],
 ];
+const needs = { preload: 'cache', moreVideos: 'cache', pager: 'compact', typingTab: 'segmentKeys' };
 const actions = {
   play: 'Play / pause', yes: 'Code-switching: Yes', no: 'Code-switching: No',
   seekBack: 'Back 1 s', seekForward: 'Forward 1 s',
@@ -95,9 +97,8 @@ function renderPreload(blocked, describedBy) {
 }
 
 function renderRow([key, label, desc]) {
-  const needsCache = key === 'preload' || key === 'moreVideos';
-  const blocked = (needsCache && !settings.cache) || (key === 'pager' && !settings.compact);
-  const reason = needsCache ? 'Needs “Keep files on this computer”.' : 'Needs “Compact workspace”.';
+  const need = needs[key], blocked = !!need && !settings[need];
+  const reason = blocked && `Needs “${sections.flatMap(section => section[1]).find(row => row[0] === need)[1]}”.`;
   const row = document.createElement('div');
   row.className = 'row' + (blocked ? ' blocked' : '');
   const description = `d-${key}`;

@@ -1,6 +1,6 @@
 (() => {
   const keys = ['sound', 'cache', 'compact', 'pager', 'preview', 'gestures', 'segmentKeys', 'taskKeys', 'nextAfterSubmit'];
-  const extras = ['moreVideos'];               // off unless someone turns it on; not part of any preset
+  const extras = ['moreVideos', 'typingTab'];               // off unless someone turns it on; not part of any preset
   const KEY_DEFAULTS = Object.freeze({
     play: 'Space', yes: 'KeyY', no: 'KeyN', nextSegment: 'Tab', prevSegment: 'Shift+Tab',
     prevTask: 'ArrowLeft', submit: 'ArrowRight',

@@ -57,6 +57,7 @@ You can also update by hand: download the zip again and unzip it over the same f
 | `Space` | Play / pause |
 | `9` / `0` | Jump back / forward 1 second (`Alt+9` / `Alt+0` while typing) |
 | `Tab` / `Shift+Tab` | Next / previous segment |
+| `Tab` / `Shift+Tab` while typing | Save the text, then open and play the next / previous segment (switch on *Tab while typing* in the settings) |
 | not set | Next segment to do (choose a key in the settings) |
 | `Y` / `N` | Code-switching: Yes / No (selected segment) |
 | `Ctrl` (alone) | Go to the transcription box |
