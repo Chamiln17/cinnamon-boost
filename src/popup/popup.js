@@ -21,6 +21,7 @@ const sections = [
   ['Waveform', [
     ['preview', 'Overview & zoom', 'Whole-file strip under the wave, gentle Ctrl + wheel zoom, page turns.'],
     ['gestures', 'Scrubbing & highlights', 'Drag the ruler to scrub, click to replay, Clear, Add all, segment length tip.'],
+    ['drawSegments', 'Drawing makes a segment', 'Drag on an empty part of the wave and let go: the segment is made and opened at once. Ctrl+Z takes it back.'],
   ]],
   ['Keyboard', [
     ['segmentKeys', 'Segment keys', 'Enter saves transcription text. Ctrl alone focuses the text box. Hold Alt to seek while typing.'],
@@ -29,7 +30,7 @@ const sections = [
     ['nextAfterSubmit', 'Open the next task after Submit', 'Also applies when you click Submit or Update in Label Studio.'],
   ]],
 ];
-const needs = { preload: 'cache', moreVideos: 'cache', pager: 'compact', typingTab: 'segmentKeys', tallList: 'compact' };
+const needs = { preload: 'cache', moreVideos: 'cache', pager: 'compact', typingTab: 'segmentKeys', tallList: 'compact', drawSegments: 'gestures' };
 const actions = {
   play: 'Play / pause', yes: 'Code-switching: Yes', no: 'Code-switching: No',
   seekBack: 'Back 1 s', seekForward: 'Forward 1 s',
