@@ -28,7 +28,7 @@
     for (const event of ['pointerdown', 'mousedown', 'mouseup', 'click', 'dblclick']) {
       ov.addEventListener(event, e => e.stopPropagation());
     }
-    let ovPeaks = null, ovData = null, ovBase = null, ovWave = '';
+    let ovPeaks = null, ovData = null, ovBase = null, ovWave = '', ovDrawn = '';
     const viewAt = clientX => {
       const { ws } = editing();
       const vis = ws?.visualizer;
@@ -72,6 +72,7 @@
       if (wave !== ovWave) { ovWave = wave; ovPeaks = null; }   // theme switched: redraw the wave
       if (!ovPeaks || ovData !== data) {
         ovPeaks = peaks(data, W);
+        ovDrawn = '';
         ovData = data;
         ovBase = document.createElement('canvas');                               // the wave itself, drawn once
         ovBase.width = W; ovBase.height = H;
@@ -85,12 +86,16 @@
           b.fillRect(i, y1, 1, Math.max(1, y2 - y1));
         }
       }
+      // Redraw only what the eye can see change: on a long file the play line moves one pixel per second or so.
+      const D = ws.duration, playhead = Math.round(ws.currentTime / D * W - dpr / 2);
+      const regions = [...ann.regionStore.regions].filter(r => r.type === 'audioregion');
+      const drawn = [playhead, ws.zoom, vis.getScrollLeft(), ...regions.flatMap(r => [r.start, r.end, !!r.selected])].join();
+      if (drawn === ovDrawn) return;
+      ovDrawn = drawn;
       const g = ov.getContext('2d');
       g.clearRect(0, 0, W, H);
       g.drawImage(ovBase, 0, 0);
-      const D = ws.duration;
-      for (const r of ann.regionStore.regions) {
-        if (r.type !== 'audioregion') continue;
+      for (const r of regions) {
         g.fillStyle = color(r.selected ? '--so-ov-region-on' : '--so-ov-region');
         g.fillRect(r.start / D * W, 0, Math.max(dpr, (r.end - r.start) / D * W), H);
       }
@@ -104,7 +109,7 @@
         g.strokeRect(x + dpr, dpr, w - 2 * dpr, H - 2 * dpr);
       }
       g.fillStyle = color('--so-ov-playhead');
-      g.fillRect(ws.currentTime / D * W - dpr / 2, 0, dpr, H);
+      g.fillRect(playhead, 0, dpr, H);
     }
     // Zoomed wave: LS's autoCenter (view slides with the playhead) is off; instead, when the playhead itself
     // leaves the view while playing, the view turns one page. A view the user scrolled away is left alone.
