@@ -150,6 +150,16 @@
         lastFit = fit;
       }
     }
+    // Code-switching is the last card: in a low window its Save button would open below the visible part.
+    const showSave = e => {
+      if (e.target?.dataset?.testid !== 'htx-textbox-input' || !e.target.closest('.so-compact [data-so="code"]')) return;
+      const box = e.target.parentElement, root = box.closest('[data-so="root"]');
+      requestAnimationFrame(() => {
+        const hidden = box.getBoundingClientRect().bottom + 8 - root.getBoundingClientRect().bottom;
+        if (hidden > 0) root.scrollTop += hidden;
+      });
+    };
+    for (const event of ['focusin', 'input']) document.addEventListener(event, showSave);
     let lastFit = 0;
     let layoutFrame = 0;
     const observer = new MutationObserver(records => {
