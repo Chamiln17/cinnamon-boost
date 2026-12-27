@@ -126,7 +126,7 @@
           if (note.parentElement!==root) root.appendChild(note);
           if (note2.parentElement!==root) root.appendChild(note2);
           const trans=[...tags].find(([,tag])=>tag==='trans')?.[0];
-          const message=noteReason({selected:(window.Htx?.annotationStore?.selected?.regionStore?.selection?.size || 0) > 0,videoSkipped:!!skipall?.querySelector('input:checked'),segSkipped:!!([...tags].find(([,tag])=>tag==='skip')?.[0]?.querySelector('input:checked')),transVisible:!!trans && trans.getClientRects().length>0});
+          const message=noteReason({selected:(window.Htx?.annotationStore?.selected?.regionStore?.selection?.size || 0) > 0,videoSkipped:!!skipall?.querySelector('input:checked'),segSkipped:!!([...tags].find(([,tag])=>tag==='skip')?.[0]?.querySelector('input:checked')),transVisible:!!trans && trans.checkVisibility()});
           if (note.textContent!==message) note.textContent=message; note.hidden=!message;
           const side=sideNote(message); if (note2.textContent!==side) note2.textContent=side; note2.hidden=!side;
         } else { note.remove(); note2.remove(); for (const pair of infos.values()) { pair.button.remove(); pair.pop.remove(); } }
@@ -152,15 +152,17 @@
     }
     let lastFit = 0;
     let layoutFrame = 0;
-    new MutationObserver(records => {
+    const observer = new MutationObserver(records => {
       if (layoutFrame || records.every(({ target }) => ctx.gestures?.containsTooltipTarget(target))) return;
       layoutFrame = requestAnimationFrame(() => {
         layoutFrame = 0;
         ctx.gestures?.syncTooltip();
         syncLayout();
         place();
+        observer.takeRecords();   // our own changes: without this every pass is followed by a second one
       });
-    }).observe(document.body, { childList: true, subtree: true });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
     ctx.scheduler.onTick(4, syncLayout);
     return { layout: () => layout, get value() { return layout; }, layoutOn, compact: () => document.body.classList.contains('so-compact'), changeTasks, syncLayout, appendShortcutHint };
   } };

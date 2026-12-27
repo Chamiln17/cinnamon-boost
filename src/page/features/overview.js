@@ -28,7 +28,9 @@
     for (const event of ['pointerdown', 'mousedown', 'mouseup', 'click', 'dblclick']) {
       ov.addEventListener(event, e => e.stopPropagation());
     }
-    let ovPeaks = null, ovData = null, ovBase = null, ovWave = '', ovDrawn = '';
+    let ovPeaks = null, ovData = null, ovBase = null, ovWave = '', ovDrawn = '', ovWidth = 0;
+    // Asking the strip for its width in every frame would make the browser lay out the page again after each change.
+    new window.ResizeObserver(([{ contentRect }]) => { ovWidth = contentRect.width; }).observe(ov);
     const viewAt = clientX => {
       const { ws } = editing();
       const vis = ws?.visualizer;
@@ -64,7 +66,7 @@
       if (!vis?.container?.parentElement || !data || !ws.duration) { ov.remove(); return; }
       if (ov.previousElementSibling !== vis.container) vis.container.after(ov);   // LS may re-render
       const dpr = window.devicePixelRatio || 1;
-      const W = Math.max(1, Math.round(ov.clientWidth * dpr)), H = Math.round(40 * dpr);
+      const W = Math.max(1, Math.round(ovWidth * dpr)), H = Math.round(40 * dpr);
       if (ov.width !== W || ov.height !== H) { ov.width = W; ov.height = H; ovPeaks = null; }
       // colours come from content.css tokens (--so-ov-*), so the strip follows LS's light / dark theme
       const css = window.getComputedStyle(ov), color = name => css.getPropertyValue(name).trim();

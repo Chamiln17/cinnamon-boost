@@ -35,7 +35,7 @@
       const duration=editing().ws?.duration || 0;
       const key=JSON.stringify([confirmId,!!playAll,Math.round(duration),rows.map(({r,text,state})=>[r.id,r.start,r.end,!!r.selected,state,text])]);
       if (segs.parentElement!==root) root.appendChild(segs);
-      segs.hidden=!rows.length || !audio.getClientRects().length;
+      segs.hidden=!rows.length || !audio.checkVisibility();
       if (key===segmentKey) return;
       segmentKey=key;
       const head=document.createElement('div'); head.className='so-segs-head';
@@ -103,10 +103,10 @@
           requestAnimationFrame(focusTrans);
         }
         const cur=list.querySelector('.so-segs-row[aria-current="true"]');
-        if (cur) {                                       // scroll the list only (scrollIntoView could move LS's panels)
+        if (cur) requestAnimationFrame(()=>{             // scroll the list only (scrollIntoView could move LS's panels)
           const r=cur.getBoundingClientRect(), lr=list.getBoundingClientRect();
           if (r.top<lr.top) list.scrollTop-=lr.top-r.top; else if (r.bottom>lr.bottom) list.scrollTop+=r.bottom-lr.bottom;
-        }
+        });
       }
     }
     // Play all: the segments one by one in time order, gaps skipped. Stops at the end, on Stop, or as soon as the

@@ -7,9 +7,9 @@ async function test(name, fn) { await fn(); count++; console.log('ok -', name); 
 
 await test('the overview strip is redrawn when something visible changed, and only then', async () => {
   const f = fakeLS(); await f.flush();
-  let scroll = 0, clientWidth = 200;
+  let scroll = 0;
   Object.assign(f.ws.visualizer, { getScrollLeft: () => scroll, setScrollLeft(v) { scroll = v; }, audio: { chunks: [[new Float32Array(1000).fill(0.5)]] } });
-  Object.defineProperty(f.w.HTMLCanvasElement.prototype, 'clientWidth', { configurable: true, get: () => clientWidth });
+  f.resize(200);
   const redraws = change => { change?.(); f.canvasCalls.length = 0; f.advance(500); return f.canvasCalls.filter(([name]) => name === 'clearRect').length; };
   assert.equal(redraws(), 1, 'first drawing');
   assert.equal(redraws(), 0, 'nothing changed');
@@ -20,7 +20,7 @@ await test('the overview strip is redrawn when something visible changed, and on
   assert.equal(redraws(() => { f.regions.pop(); }), 1, 'a segment was deleted');
   assert.equal(redraws(() => { f.ws.zoom = 4; }), 1, 'zoomed');
   assert.equal(redraws(() => { scroll = 0.5; }), 1, 'scrolled');
-  assert.equal(redraws(() => { clientWidth = 300; }), 1, 'the window was resized');
+  assert.equal(redraws(() => f.resize(300)), 1, 'the window was resized');
   assert.equal(redraws(() => { f.ws.visualizer.audio = { chunks: [[new Float32Array(1000).fill(0.2)]] }; }), 1, 'another file');
   assert.equal(redraws(), 0, 'nothing changed again');
   f.dom.window.close();
@@ -46,6 +46,19 @@ await test('the segment list replaces only the rows that changed', async () => {
   f.regions[last] = again; f.advance(500);                 // undo gives a new object with the same id and times
   rows()[2].querySelector('.so-segs-del').click(); rows()[2].querySelector('.so-segs-yes').click();
   assert.equal(again.deleted, 1, 'Delete acts on the segment that Label Studio has now');
+  f.dom.window.close();
+});
+
+await test('a change in the page is followed by one layout pass, not by a second one for our own changes', async () => {
+  const f = fakeLS(); await f.flush(); f.advance(500); await f.flush();
+  let passes = 0;
+  const query = f.d.querySelector;
+  f.d.querySelector = function (selector) { if (selector === '.lsf-topbar') passes++; return query.call(this, selector); };
+  f.ann.selectArea(f.regions[0]);
+  f.d.querySelector('form').append(f.d.createElement('p'));
+  for (let i = 0; i < 5; i++) { await f.flush(); f.advance(20); }
+  assert.equal(passes, 1);
+  assert.equal(f.d.querySelector('.so-segs-row[aria-current="true"] .so-segs-num').textContent, '2', 'the pass did its work');
   f.dom.window.close();
 });
 
