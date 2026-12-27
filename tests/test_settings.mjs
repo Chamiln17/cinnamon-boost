@@ -17,7 +17,7 @@ assert.deepEqual(PRESETS, {
     segmentKeys: false, taskKeys: false, nextAfterSubmit: false, preload: 0,
   },
 });
-assert.deepEqual(DEFAULTS, { ...PRESETS.full, moreVideos: false, typingTab: false, keys: DEFAULTS.keys });
+assert.deepEqual(DEFAULTS, { ...PRESETS.full, moreVideos: false, typingTab: false, tallList: false, keys: DEFAULTS.keys });
 assert.equal(normalizeSettings({ moreVideos: 1 }).moreVideos, false);
 assert.equal(applyPreset({ ...DEFAULTS, moreVideos: true }, 'loading').moreVideos, true, 'a mode does not change it');
 assert.equal(matchPreset({ ...DEFAULTS, moreVideos: true }), 'full');

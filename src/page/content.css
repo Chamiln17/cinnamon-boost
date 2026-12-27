@@ -587,6 +587,14 @@ canvas.so-scrub-cursor { cursor: pointer !important; }
 .so-compact .so-segs-state:is([data-state="skip"], [data-state="unknown"]) { background: var(--so-subtle-2); color: var(--so-ink-2); }
 .so-compact .so-segs-state[data-state="unknown"] { color: var(--so-muted); }
 
+/* 'Taller segment list': the list keeps its column down to the bottom, the questions end beside it */
+@media (min-width: 901px) {
+  .so-compact.so-tall-list .so-segs { grid-row: 1 / -1; }
+  .so-compact.so-tall-list :is([data-so="gender"], [data-so="dialect"]) { min-width: 0 !important; }   /* LS config may set a fixed width: the card would slide under the list */
+  .so-compact.so-tall-list :is([data-so="dialect"], [data-so="skip"]) { grid-column: 3; }
+  .so-compact.so-tall-list :is([data-so="micro"], [data-so="alt"], [data-so="code"], [data-so="skip"].so-open, .so-note2) { grid-column: 2 / 4; }
+}
+
 /* Responsive compact layout */
 @media (max-width: 900px) {
   .so-compact [data-so="root"] {

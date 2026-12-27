@@ -15,6 +15,7 @@ const sections = [
   ]],
   ['Layout', [
     ['compact', 'Compact workspace', 'Video, wave and questions in one window, with the segments panel.'],
+    ['tallList', 'Taller segment list', 'The list runs down the whole right side; the question boxes get narrower.'],
     ['pager', 'Task pager', 'Task tiles at the bottom: status, length, download state.'],
   ]],
   ['Waveform', [
@@ -28,7 +29,7 @@ const sections = [
     ['nextAfterSubmit', 'Open the next task after Submit', 'Also applies when you click Submit or Update in Label Studio.'],
   ]],
 ];
-const needs = { preload: 'cache', moreVideos: 'cache', pager: 'compact', typingTab: 'segmentKeys' };
+const needs = { preload: 'cache', moreVideos: 'cache', pager: 'compact', typingTab: 'segmentKeys', tallList: 'compact' };
 const actions = {
   play: 'Play / pause', yes: 'Code-switching: Yes', no: 'Code-switching: No',
   seekBack: 'Back 1 s', seekForward: 'Forward 1 s',
