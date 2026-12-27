@@ -40,7 +40,7 @@ You can also update by hand: download the zip again and unzip it over the same f
 
 ### What it does
 
-- **Compact layout**: video, waveform and questions in one window, with a segment list (play, jump, delete, *Play all*).
+- **Compact layout**: video, waveform and questions in one window, with a segment list (play, jump, delete, *Next to do*, *Play all*).
 - **Task tiles** at the bottom: status, segments done, length and download state of the tasks around you; *Prev / Next*.
 - **Instant tasks**: opened videos are kept on your computer (up to 6, or 12 with *Keep more files*), and the next tasks download in the background.
 - **Sound tools**: smooth playback, *Speed mode* (wave plays without waiting for the picture), speed slider, loop.
@@ -57,6 +57,7 @@ You can also update by hand: download the zip again and unzip it over the same f
 | `Space` | Play / pause |
 | `9` / `0` | Jump back / forward 1 second (`Alt+9` / `Alt+0` while typing) |
 | `Tab` / `Shift+Tab` | Next / previous segment |
+| not set | Next segment to do (choose a key in the settings) |
 | `Y` / `N` | Code-switching: Yes / No (selected segment) |
 | `Ctrl` (alone) | Go to the transcription box |
 | `Enter` | Save the transcription text |

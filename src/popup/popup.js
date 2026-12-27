@@ -30,7 +30,7 @@ const sections = [
 const actions = {
   play: 'Play / pause', yes: 'Code-switching: Yes', no: 'Code-switching: No',
   seekBack: 'Back 1 s', seekForward: 'Forward 1 s',
-  nextSegment: 'Next segment', prevSegment: 'Previous segment',
+  nextSegment: 'Next segment', prevSegment: 'Previous segment', nextTodo: 'Next segment to do',
   prevTask: 'Previous task', submit: 'Submit / next task',
 };
 let settings = { ...DEFAULTS };

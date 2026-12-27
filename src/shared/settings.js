@@ -4,7 +4,7 @@
   const KEY_DEFAULTS = Object.freeze({
     play: 'Space', yes: 'KeyY', no: 'KeyN', nextSegment: 'Tab', prevSegment: 'Shift+Tab',
     prevTask: 'ArrowLeft', submit: 'ArrowRight',
-    seekBack: 'Digit9', seekForward: 'Digit0',
+    seekBack: 'Digit9', seekForward: 'Digit0', nextTodo: '',
   });
   const keyGroup = action => action === 'prevTask' || action === 'submit' ? 'taskKeys' : 'segmentKeys';
   const preset = (enabled, preload) => Object.freeze({ ...Object.fromEntries(keys.map(key => [key, enabled.includes(key)])), preload });

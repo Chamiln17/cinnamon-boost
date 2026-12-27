@@ -129,6 +129,10 @@
     window.addEventListener('keydown', e => {
       if (!ctx.settings.segmentKeys || !ctx.segments || !document.body.classList.contains('so-compact')) return;
       const shortcut = segmentShortcut(e, editingFieldHasFocus(e), ctx.settings.keys);
+      if (shortcut === 'nextTodo') {
+        if (e.repeat || ctx.segments.openNextTodo()) { e.preventDefault(); e.stopImmediatePropagation(); }
+        return;
+      }
       if (shortcut !== 'nextSegment' && shortcut !== 'prevSegment') return;
       const el=document.activeElement;
       const segRows = ctx.segments.rows();
